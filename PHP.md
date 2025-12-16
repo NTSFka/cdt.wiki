@@ -2,54 +2,62 @@
 
 Default workflow for PHP projects.
 
-| Tool              | Default toolset                 |
-|-------------------|---------------------------------|
-| Configurator      | -                               |
-| Builder           | -                               |
-| Runner            | `PHP`                           |
-| Tester            | fallback: `Paratest`, `PHPUnit` |
-| CoverageCollector | fallback: `Paratest`, `PHPUnit` |
-| Formatter         | `PHP-CS-Fixer`                  |
-| Linter            | `PHPStan`                       |
-| DependencyManager | `Composer`                      |
+| Tool              | Default toolset                                      |
+|-------------------|------------------------------------------------------|
+| Configurator      | -                                                    |
+| Builder           | -                                                    |
+| Runner            | [PHP](#PHP)                                          |
+| Tester            | fallback: [Paratest](#Paratest), [PHPUnit](#PHPUnit) |
+| CoverageCollector | fallback: [Paratest](#Paratest), [PHPUnit](#PHPUnit) |
+| Formatter         | [PHP-CS-Fixer](#PHP-CS-Fixer)                        |
+| Linter            | [PHPStan](#PHPStan)                                  |
+| DependencyManager | [Composer](#Composer)                                |
 
-# Tool mapping
+# Tools
 
-## Test
+## PHP
 
-### PHPUnit
+### Run
+
+| Command          | Mapping         |
+|------------------|-----------------|
+| `cdt run <arg1>` | `php -f <arg1>` |
+
+## PHPUnit
+
+### Test
 
 | Command                  | Mapping                 |
 |--------------------------|-------------------------|
 | `cdt test`               | `phpunit`               |
 | `cdt test <arg1> <arg2>` | `phpunit <arg1> <arg2>` |
 
-### Paratest
-
-| Command                  | Mapping                  |
-|--------------------------|--------------------------|
-| `cdt test`               | `paratest`               |
-| `cdt test <arg1> <arg2>` | `paratest <arg1> <arg2>` |
-
-## Coverage
-
-### PHPUnit
+### Coverage
 
 | Command                      | Mapping                                 | Environment            |
 |------------------------------|-----------------------------------------|------------------------|
 | `cdt coverage`               | `phpunit --coverage-text`               | `XDEBUG_MODE=coverage` |
 | `cdt coverage <arg1> <arg2>` | `phpunit --coverage-text <arg1> <arg2>` | `XDEBUG_MODE=coverage` |
 
-### Paratest
+## Paratest
+
+### Test
+
+| Command                  | Mapping                  |
+|--------------------------|--------------------------|
+| `cdt test`               | `paratest`               |
+| `cdt test <arg1> <arg2>` | `paratest <arg1> <arg2>` |
+
+### Coverage
 
 | Command                      | Mapping                                  | Environment            |
 |------------------------------|------------------------------------------|------------------------|
 | `cdt coverage`               | `paratest --coverage-text`               | `XDEBUG_MODE=coverage` |
 | `cdt coverage <arg1> <arg2>` | `paratest --coverage-text <arg1> <arg2>` | `XDEBUG_MODE=coverage` |
 
-## Format
+## PHP-CS-Fixer
 
-### PHP-CS-Fixer
+### Format
 
 | Command                            | Mapping                                    |
 |------------------------------------|--------------------------------------------|
@@ -58,26 +66,18 @@ Default workflow for PHP projects.
 | `cdt format --check`               | `php-cs-fixer fix --dry-run`               |
 | `cdt format --check <arg1> <arg2>` | `php-cs-fixer fix --dry-run <arg1> <arg2>` |
 
-## Lint
+## PHPStan
 
-### PHPStan
+### Lint
 
 | Command                  | Mapping                         |
 |--------------------------|---------------------------------|
 | `cdt lint`               | `phpstan analyse`               |
 | `cdt lint <arg1> <arg2>` | `phpstan analyse <arg1> <arg2>` |
 
-## Run
+## Composer
 
-### PHP
-
-| Command          | Mapping         |
-|------------------|-----------------|
-| `cdt run <arg1>` | `php -f <arg1>` |
-
-## Dependency
-
-### Composer
+### Dependency
 
 | Command                                     | Mapping                                |
 |---------------------------------------------|----------------------------------------|
