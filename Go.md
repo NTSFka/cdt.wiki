@@ -2,22 +2,22 @@
 
 Default workflow for Go projects.
 
-| Tool              | Default toolset                |
-|-------------------|--------------------------------|
-| Configurator      | -                              |
-| Builder           | `Go`                           |
-| Runner            | `Go`                           |
-| Tester            | `Go`                           |
-| CoverageCollector | -                              |
-| Formatter         | fallback `Golangci-lint`, `Go` |
-| Linter            | list: `Go`, `Golangci-lint`    |
-| DependencyManager | `Go`                           |
+| Tool              | Default toolset                                     |
+|-------------------|-----------------------------------------------------|
+| Configurator      | -                                                   |
+| Builder           | [Go](#Go)                                           |
+| Runner            | [Go](#Go)                                           |
+| Tester            | [Go](#Go)                                           |
+| CoverageCollector | -                                                   |
+| Formatter         | fallback [Golangci-lint](#Golangci-lint), [Go](#Go) |
+| Linter            | list: [Go](#Go), [Golangci-lint](#Golangci-lint)    |
+| DependencyManager | [Go](#Go)                                           |
 
-# Tool mapping
+# Tools
 
-## Build
+## Go
 
-### Go
+### Build
 
 | Command                            | Mapping                         |
 |------------------------------------|---------------------------------|
@@ -26,18 +26,14 @@ Default workflow for Go projects.
 | `cdt build <arg1> <arg2>`          | `go run <arg1> <arg2>`          |
 | `cdt build -o <dir> <arg1> <arg2>` | `go run -o <dir> <arg1> <arg2>` |
 
-## Test
-
-### Go
+### Test
 
 | Command                  | Mapping                 |
 |--------------------------|-------------------------|
 | `cdt test`               | `go test ./...`         |
 | `cdt test <arg1> <arg2>` | `go test <arg1> <arg2>` |
 
-## Format
-
-### Go
+### Format
 
 | Command                            | Mapping                |
 |------------------------------------|------------------------|
@@ -46,42 +42,20 @@ Default workflow for Go projects.
 | `cdt format --check`               | -                      |
 | `cdt format --check <arg1> <arg2>` | -                      |
 
-### Golangci-lint
-
-| Command                            | Mapping                                  |
-|------------------------------------|------------------------------------------|
-| `cdt format`                       | `golangci-lint fmt`                      |
-| `cdt format <arg1> <arg2>`         | `golangci-lint fmt <arg1> <arg2>`        |
-| `cdt format --check`               | `golangci-lint fmt --diff`               |
-| `cdt format --check <arg1> <arg2>` | `golangci-lint fmt --diff <arg1> <arg2>` |
-
-## Lint
-
-### Go
+### Lint
 
 | Command                  | Mapping                |
 |--------------------------|------------------------|
 | `cdt lint`               | `go vet`               |
 | `cdt lint <arg1> <arg2>` | `go vet <arg1> <arg2>` |
 
-### Golangci-lint
-
-| Command                  | Mapping                           |
-|--------------------------|-----------------------------------|
-| `cdt lint`               | `golangci-lint run`               |
-| `cdt lint <arg1> <arg2>` | `golangci-lint run <arg1> <arg2>` |
-
-## Run
-
-### Go
+### Run
 
 | Command          | Mapping         |
 |------------------|-----------------|
 | `cdt run <arg1>` | `go run <arg1>` |
 
-## Dependency
-
-### Go
+### Dependency
 
 | Command                                     | Mapping                          |
 |---------------------------------------------|----------------------------------|
@@ -95,3 +69,19 @@ Default workflow for Go projects.
 | `cdt dependency update <arg1> <arg2>`       | `go get <arg1> <arg2>`           |
 | `cdt dependency list`                       | `go list -m all`                 |
 | `cdt dependency audit`                      | -                                |
+
+## Golangci-lint
+
+| Command                            | Mapping                                  |
+|------------------------------------|------------------------------------------|
+| `cdt format`                       | `golangci-lint fmt`                      |
+| `cdt format <arg1> <arg2>`         | `golangci-lint fmt <arg1> <arg2>`        |
+| `cdt format --check`               | `golangci-lint fmt --diff`               |
+| `cdt format --check <arg1> <arg2>` | `golangci-lint fmt --diff <arg1> <arg2>` |
+
+### Lint
+
+| Command                  | Mapping                           |
+|--------------------------|-----------------------------------|
+| `cdt lint`               | `golangci-lint run`               |
+| `cdt lint <arg1> <arg2>` | `golangci-lint run <arg1> <arg2>` |
